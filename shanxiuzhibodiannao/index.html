@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>闪秀直播电脑版_电脑端观看直播_闪秀直播软件下载</title>
+<meta name="description" content="闪秀直播电脑版官方介绍：电脑端观看直播、多屏同时开播与大屏投屏、弹幕互动与画质调节、开播推流与素材管理，提供稳定流畅的桌面临场体验。">
+<meta name="keywords" content="闪秀直播电脑版,电脑端观看直播,闪秀直播软件下载,大屏直播体验">
+<meta name="author" content="闪秀直播">
+<meta property="og:title" content="闪秀直播电脑版_电脑端观看直播_闪秀直播软件下载">
+<meta property="og:description" content="闪秀直播电脑版，让电脑端观看直播、多屏开播与弹幕互动都更顺手。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2a4a'/%3E%3Cpath d='M18 44V20h10c7 0 11 4 11 10s-4 14-11 14H18zm7-6h3c3 0 5-3 5-8s-2-4-5-4h-3v12z' fill='%23ff7a59'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#16233c;
+  --navy-2:#1f3157;
+  --ink:#1c2536;
+  --ink-soft:#4b5768;
+  --line:#dfe5ee;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --brand:#ff7a59;
+  --brand-deep:#e85c3c;
+  --accent:#2d7ff0;
+  --mint:#12b393;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(22,35,60,.08);
+  --shadow-lg:0 18px 46px rgba(22,35,60,.16);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;color:var(--navy);}
+h2{font-size:1.65rem;}
+h3{font-size:1.15rem;}
+p{margin:0 0 1em;}
+ul{padding-left:1.2em;}
+.container{width:92%;max-width:1160px;margin:0 auto;}
+.section{padding:4rem 0;}
+.section-head{margin-bottom:2rem;max-width:760px;}
+.section-head .eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--brand-deep);background:#fff2ee;border-radius:999px;padding:.3rem .8rem;margin-bottom:.8rem;font-weight:600;
+}
+.section-head p{color:var(--ink-soft);margin:0;}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(22,35,60,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap;}
+.logo{
+  font-size:1.25rem;font-weight:800;color:#fff;letter-spacing:.02em;
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo:hover{text-decoration:none;}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#ffb08f);
+  display:grid;place-items:center;color:#16233c;font-size:.95rem;font-weight:900;
+}
+.main-nav{flex:1 1 auto;}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.25rem;flex-wrap:wrap;}
+.main-nav a{
+  color:#cfd8e8;padding:.45rem .7rem;border-radius:8px;font-size:.94rem;display:block;transition:.2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{color:#fff;background:rgba(255,255,255,.1);text-decoration:none;outline:none;}
+.main-nav a[aria-current="page"]{color:#fff;background:rgba(255,122,89,.22);}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;
+  border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;cursor:pointer;margin-left:auto;
+}
+.nav-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+
+/* ---------- hero ---------- */
+.hero{
+  background:radial-gradient(1200px 600px at 85% -10%,rgba(45,127,240,.35),transparent 60%),
+             radial-gradient(900px 500px at 5% 10%,rgba(255,122,89,.28),transparent 60%),
+             linear-gradient(160deg,#101c33,#1b2b4a 60%,#16233c);
+  color:#eaf0fa;padding:4.5rem 0 4rem;overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;}
+.hero h1{color:#fff;font-size:2.35rem;margin-bottom:1rem;letter-spacing:.01em;}
+.hero h1 span{color:var(--brand);}
+.hero .lead{color:#c3cfe4;font-size:1.05rem;max-width:36rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0 1.2rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:12px;padding:.75rem 1.4rem;font-weight:600;font-size:.98rem;cursor:pointer;
+  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#ff9c7d);color:#20180f;box-shadow:0 8px 22px rgba(255,122,89,.35);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,122,89,.45);text-decoration:none;}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06);}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;transform:translateY(-2px);}
+.btn:focus-visible{outline:2px solid #ffd3c4;outline-offset:2px;}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;padding:0;margin:0;list-style:none;}
+.hero-stats li{font-size:.9rem;color:#aebcd4;}
+.hero-stats strong{display:block;font-size:1.5rem;color:#fff;font-weight:800;line-height:1.2;}
+.hero-visual{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);
+  border:1px solid rgba(255,255,255,.14);background:#0e172a;
+}
+.hero-visual img{width:100%;aspect-ratio:16/10;object-fit:cover;}
+.hero-note{font-size:.82rem;color:#8fa2c2;margin:.7rem 0 0;}
+
+/* ---------- cards / grid ---------- */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  height:100%;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#cbd6e8;}
+.card-icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:#eef4ff;color:var(--accent);font-weight:800;font-size:1.05rem;margin-bottom:.9rem;
+}
+.card-icon.orange{background:#fff1ec;color:var(--brand-deep);}
+.card-icon.mint{background:#e8f8f5;color:var(--mint);}
+.card p{color:var(--ink-soft);font-size:.95rem;margin:0;}
+.card h3{margin-bottom:.4rem;}
+
+/* ---------- feature media cards ---------- */
+.media-card{overflow:hidden;padding:0;}
+.media-card img{width:100%;aspect-ratio:16/9;object-fit:cover;}
+.media-body{padding:1.2rem 1.3rem 1.4rem;}
+.media-body p{color:var(--ink-soft);font-size:.94rem;margin-bottom:.7rem;}
+.tag-row{display:flex;gap:.4rem;flex-wrap:wrap;}
+.tag{font-size:.76rem;padding:.2rem .6rem;border-radius:999px;background:#eef2f9;color:#41506b;font-weight:600;}
+.tag.hot{background:#fff1ec;color:var(--brand-deep);}
+
+/* ---------- tabs / filter ---------- */
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;align-items:center;}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem 1rem;font-size:.88rem;
+  color:var(--ink-soft);cursor:pointer;transition:.2s;font-weight:600;
+}
+.chip:hover{border-color:#b9c8e0;color:var(--navy);}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.search-box{display:flex;gap:.5rem;max-width:420px;margin-bottom:1.5rem;}
+.search-box input{
+  flex:1;padding:.65rem .9rem;border-radius:12px;border:1px solid var(--line);font-size:.95rem;
+  background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+.btn-small{padding:.65rem 1.1rem;font-size:.9rem;border-radius:12px;background:var(--navy);color:#fff;border:none;cursor:pointer;}
+.btn-small:hover{background:var(--navy-2);}
+.filter-empty{color:var(--ink-soft);font-size:.92rem;padding:1rem 0;}
+
+/* ---------- steps ---------- */
+.steps{counter-reset:step;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr);}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;position:relative;
+  box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.step::before{
+  counter-increment:step;content:counter(step);
+  display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:var(--navy);color:#fff;font-weight:800;margin-bottom:.8rem;
+}
+.step h3{font-size:1rem;}
+.step p{font-size:.92rem;color:var(--ink-soft);margin:0;}
+
+/* ---------- spec table ---------- */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.94rem;}
+th,td{padding:.85rem 1.1rem;text-align:left;border-bottom:1px solid var(--line);}
+thead th{background:#f0f4fa;color:var(--navy);font-weight:700;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:#fafcff;}
+
+/* ---------- faq ---------- */
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:.7rem;overflow:hidden;box-shadow:var(--shadow);}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-size:1rem;font-weight:700;
+  color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f7faff;}
+.faq-q:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+.faq-q .plus{transition:transform .2s ease;color:var(--brand-deep);font-size:1.2rem;line-height:1;flex:0 0 auto;}
+.faq-item[open] .plus{transform:rotate(45deg);}
+.faq-a{padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.95rem;}
+
+/* ---------- testimonial / article ---------- */
+.quote-card{display:flex;flex-direction:column;gap:.8rem;}
+.quote-card blockquote{margin:0;font-size:.97rem;color:var(--ink-soft);}
+.quote-card .who{display:flex;align-items:center;gap:.7rem;font-size:.88rem;color:var(--ink-soft);}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2d7ff0,#75b4ff);display:grid;place-items:center;color:#fff;font-weight:700;flex:0 0 auto;}
+.avatar.alt{background:linear-gradient(135deg,#ff7a59,#ffb08f);}
+.avatar.alt2{background:linear-gradient(135deg,#12b393,#6fdcc4);}
+
+/* ---------- CTA band ---------- */
+.cta-band{
+  background:linear-gradient(135deg,#16233c,#22385f);color:#e9f0fb;border-radius:24px;
+  padding:2.6rem 2rem;display:grid;grid-template-columns:1.4fr .6fr;gap:1.5rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{color:#fff;}
+.cta-band p{color:#b9c8e2;margin:0;}
+
+/* ---------- footer ---------- */
+.site-footer{background:#0f1a2e;color:#9fb0c9;padding:3rem 0 2rem;margin-top:2rem;}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:1.8rem;}
+.site-footer h4{color:#fff;font-size:.98rem;margin-bottom:.8rem;}
+.site-footer ul{list-style:none;padding:0;margin:0;}
+.site-footer li{margin-bottom:.45rem;font-size:.9rem;}
+.site-footer a{color:#9fb0c9;}
+.site-footer a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2rem;padding-top:1.2rem;
+  font-size:.83rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+.footer-logo{display:flex;align-items:center;gap:.5rem;color:#fff;font-weight:800;font-size:1.05rem;margin-bottom:.7rem;}
+
+/* ---------- toast / modal / back to top ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--navy);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.3s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.back-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;
+  border:none;background:var(--navy);color:#fff;font-size:1.05rem;cursor:pointer;
+  box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transition:.25s;z-index:90;
+}
+.back-top.show{opacity:1;visibility:visible;}
+.back-top:hover{background:var(--navy-2);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,26,46,.65);display:none;place-items:center;z-index:130;padding:1rem;
+}
+.modal-mask.open{display:grid;}
+.modal{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.8rem;box-shadow:var(--shadow-lg);
+  position:relative;max-height:86vh;overflow:auto;
+}
+.modal h3{margin-bottom:.6rem;}
+.modal p{color:var(--ink-soft);font-size:.95rem;}
+.modal-close{
+  position:absolute;top:.7rem;right:.8rem;border:none;background:#f0f4fa;border-radius:10px;
+  width:34px;height:34px;cursor:pointer;font-size:1rem;color:var(--ink);}
+.modal-close:hover{background:#e2e9f5;}
+.form-row{margin-bottom:.9rem;}
+.form-row label{display:block;font-size:.88rem;font-weight:600;margin-bottom:.3rem;color:var(--navy);}
+.form-row input,.form-row textarea,.form-row select{
+  width:100%;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);font-size:.94rem;font-family:inherit;
+}
+.form-row input:focus,.form-row textarea:focus,.form-row select:focus{outline:2px solid var(--accent);outline-offset:1px;}
+.inline-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;}
+.like-btn,.fav-btn,.copy-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.35rem .85rem;font-size:.83rem;color:var(--ink-soft);cursor:pointer;transition:.2s;
+}
+.like-btn:hover,.fav-btn:hover,.copy-btn:hover{border-color:#b9c8e0;color:var(--navy);}
+.like-btn.active{background:#fff1ec;border-color:#ffbfae;color:var(--brand-deep);}
+.fav-btn.active{background:#eef4ff;border-color:#b7d1ff;color:var(--accent);}
+.copy-btn.active{background:#e8f8f5;border-color:#a8e6da;color:var(--mint);}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:2rem;}
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:repeat(2,1fr);}
+  .cta-band{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .section{padding:2.6rem 0;}
+  h2{font-size:1.4rem;}
+  .header-inner{padding:.6rem 0;}
+  .nav-toggle{display:inline-block;}
+  .main-nav{
+    flex-basis:100%;display:none;order:3;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.1rem;padding:.4rem 0 .2rem;}
+  .main-nav a{padding:.6rem .5rem;}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .hero{padding:2.8rem 0 2.4rem;}
+  .hero h1{font-size:1.7rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .cta-band{padding:1.8rem 1.2rem;}
+  .search-box{max-width:100%;}
+}
+@media (max-width:420px){
+  .hero-stats{gap:1rem;}
+  .hero-stats strong{font-size:1.25rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="闪秀直播电脑版首页">
+      <span class="logo-mark" aria-hidden="true">闪</span>
+      闪秀直播电脑版
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview" aria-current="page">电脑版概览</a></li>
+        <li><a href="#experience">观看体验</a></li>
+        <li><a href="#rooms">热门直播间</a></li>
+        <li><a href="#start">开播指南</a></li>
+        <li><a href="#specs">配置清单</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="heroTitle">闪秀直播电脑版，让<span>电脑端观看直播</span>与开播推流一次到位</h1>
+        <p class="lead">闪秀直播电脑版把大屏观看、多机位推流、弹幕互动与素材管理放进同一块桌面。无论是每晚守在电脑前追一场直播，还是把桌面变成自己的直播间，都能在熟悉的键鼠操作下完成，画面稳定、切换顺手、声音清晰。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#specs">查看《配置清单》</a>
+          <a class="btn btn-ghost" href="#experience">了解观看体验</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>1080P</strong>大屏高清画面输出</li>
+          <li><strong>4 路</strong>多机位同屏预览</li>
+          <li><strong>3 屏</strong>弹幕与聊天分屏排布</li>
+          <li><strong>7×24</strong>稳定推流服务保障</li>
+        </ul>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://picsum.photos/seed/shanshow-desktop/960/600" alt="闪秀直播电脑版在台式显示器上展示的多机位直播画面与弹幕互动界面" loading="eager" width="960" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section" id="overview" aria-labelledby="overviewTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">电脑版概览</span>
+        <h2 id="overviewTitle">为什么越来越多人选择闪秀直播电脑版</h2>
+        <p>手机看直播方便，但真正想把一场内容看透、想把一次开播做好，桌面环境仍然有不可替代的价值。闪秀直播电脑版针对大屏与键鼠环境重新设计了信息层级，让观看与创作两种场景并行不悖。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3>大屏沉浸，信息不拥挤</h3>
+          <p>直播画面默认占据主视图，弹幕、礼物、场控消息分区收纳在侧栏，重要提示不会被刷屏淹没。窗口可自由缩放，全屏之后再切回小窗也不丢失进度。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon orange">02</div>
+          <h3>键鼠操作，效率更高</h3>
+          <p>快捷键切换镜头、静音、截图、点赞，常用动作都在指尖。开播前检查音轨与画面构图的时间被压缩到几十秒，新手也能按步骤稳稳开播。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon mint">03</div>
+          <h3>多端同步，观看不中断</h3>
+          <p>同一账号在电脑端与移动端之间同步关注列表、观看记录与收藏内容。临时出门，坐下来接着看，不用重新寻找上次的直播间与进度。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">04</div>
+          <h3>画质与网络自适应</h3>
+          <p>根据带宽自动在清晰度档位间切换，弱网时优先保证画面连续，网络恢复后平滑回升到高码率，减少反复缓冲造成的等待感。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon orange">05</div>
+          <h3>推流稳定，掉线自愈</h3>
+          <p>推流链路具备断线重连机制，短暂网络抖动后自动恢复，并保留开播参数。长时间直播建议使用有线网络，稳定性明显优于无线环境。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon mint">06</div>
+          <h3>素材桌面化管理</h3>
+          <p>封面图、片头片段、贴片素材、公告文本集中存放在素材库，开播前拖拽调用，不必在多个文件夹之间来回切换。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience" aria-labelledby="experienceTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">观看体验</span>
+        <h2 id="experienceTitle">闪秀直播电脑版的四大使用场景</h2>
+        <p>以下场景来自电脑版实际使用中的高频路径：看直播、听内容、做互动、管内容。点击标签可筛选对应的场景卡片。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="场景筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部场景</button>
+        <button class="chip" data-filter="watch" aria-pressed="false">观看直播</button>
+        <button class="chip" data-filter="interact" aria-pressed="false">弹幕互动</button>
+        <button class="chip" data-filter="stream" aria-pressed="false">开播推流</button>
+        <button class="chip" data-filter="manage" aria-pressed="false">内容管理</button>
+      </div>
+
+      <div class="grid grid-2" id="scenarioGrid">
+        <article class="card media-card" data-cat="watch">
+          <img src="https://picsum.photos/seed/shanshow-watch/720/405" alt="用户在电脑显示器上使用闪秀直播电脑版观看高清直播并调节画质档位" loading="lazy" width="720" height="405">
+          <div class="media-body">
+            <h3>夜场直播，大屏怎么看都不累</h3>
+            <p>把直播窗口固定在显示器一侧，另一侧处理工作内容，画中画模式能保证声音与字幕不丢。夜间观看时启用深色界面，减少屏幕整体亮度带来的疲劳。</p>
+            <div class="tag-row"><span class="tag">画质档位</span><span class="tag hot">小窗观看</span></div>
+          </div>
+        </article>
+
+        <article class="card media-card" data-cat="interact">
+          <img src="https://picsum.photos/seed/shanshow-chat/720/405" alt="闪秀直播电脑版右侧弹幕面板显示密集弹幕与礼物提示" loading="lazy" width="720" height="405">
+          <div class="media-body">
+            <h3>弹幕不再一闪而过</h3>
+            <p>弹幕与聊天记录分栏呈现，支持关键词屏蔽与只显示粉丝发言。重要公告固定在面板顶部，新观众进场也能第一时间看到直播间的规则说明。</p>
+            <div class="tag-row"><span class="tag">关键词屏蔽</span><span class="tag">弹幕分栏</span></div>
+          </div>
+        </article>
+
+        <article class="card media-card" data-cat="stream">
+          <img src="https://picsum.photos/seed/shanshow-stream/720/405" alt="主播在闪秀直播电脑版开播面板中检查摄像头、麦克风与推流状态" loading="lazy" width="720" height="405">
+          <div class="media-body">
+            <h3>开播面板，设备状态一眼看清</h3>
+            <p>摄像头、麦克风、桌面采集与网络状态集中展示，异常项直接给出处理提示。开播前预热镜头，避免一上线就把杂乱的桌面暴露给观众。</p>
+            <div class="tag-row"><span class="tag hot">推流状态</span><span class="tag">设备检查</span></div>
+          </div>
+        </article>
+
+        <article class="card media-card" data-cat="manage">
+          <img src="https://picsum.photos/seed/shanshow-manage/720/405" alt="闪秀直播电脑版素材库界面，分类展示封面图、片头与公告文本" loading="lazy" width="720" height="405">
+          <div class="media-body">
+            <h3>素材库与开播记录统一管理</h3>
+            <p>历史开播记录保留时长、场观与异常节点，方便复盘。素材按封面、贴片、公告、片头分类归档，临近直播时按清单逐项调用即可。</p>
+            <div class="tag-row"><span class="tag">素材库</span><span class="tag">开播记录</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="filter-empty" id="filterEmpty" hidden>当前分类下暂无匹配内容，请切换其他场景标签。</p>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section class="section" id="rooms" aria-labelledby="roomsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">频道精选</span>
+        <h2 id="roomsTitle">电脑端热播内容速览</h2>
+        <p>接入闪秀直播电脑版后，可在左侧栏目直接进入不同主题的直播间。以下为典型内容方向，输入关键词可即时筛选。</p>
+      </div>
+
+      <div class="search-box">
+        <label for="roomSearch" class="sr-only" style="position:absolute;left:-9999px;">搜索直播内容</label>
+        <input id="roomSearch" type="search" placeholder="输入关键词，例如：音乐、游戏、手作、赛事" autocomplete="off">
+        <button class="btn-small" type="button" id="roomSearchBtn">筛选</button>
+      </div>
+
+      <div class="grid grid-3" id="roomGrid">
+        <article class="card" data-keywords="音乐 现场 乐队 演唱 民谣">
+          <h3>音乐现场·乐队排练</h3>
+          <p>每晚八点开启的长时段排练直播，电脑端可开高品质音频输出，配合大屏看乐器指法演示。演唱段落建议佩戴耳机，避免外放导致的信息混杂。</p>
+          <div class="tag-row"><span class="tag">音乐</span><span class="tag">现场</span></div>
+        </article>
+        <article class="card" data-keywords="游戏 赛事 战术 对局 电竞">
+          <h3>赛事对局·多视角切换</h3>
+          <p>比赛类直播间支持多路信号同时预览，主视角与选手视角切换不再需要刷新页面，关键团战回看也能在侧栏标记位置。</p>
+          <div class="tag-row"><span class="tag">赛事</span><span class="tag hot">多视角</span></div>
+        </article>
+        <article class="card" data-keywords="手作 绘画 手工 教程 创作">
+          <h3>手作工坊·教程直播</h3>
+          <p>手工与绘画类直播对画面细节要求高，电脑端建议固定 1080P 档位并放大局部画面，配合截图功能记录关键步骤，方便结束后复盘。</p>
+          <div class="tag-row"><span class="tag">手作</span><span class="tag">教程</span></div>
+        </article>
+        <article class="card" data-keywords="美食 烹饪 厨房 教程 探店">
+          <h3>厨房实拍·菜谱拆解</h3>
+          <p>烹饪类内容节奏快，电脑端用倍速与进度条回看更高效。想跟着操作，可把窗口缩到屏幕一侧，用另一侧记录配料与火候时间。</p>
+          <div class="tag-row"><span class="tag">美食</span><span class="tag">教程</span></div>
+        </article>
+        <article class="card" data-keywords="读书 分享 朗读 讲座 知识">
+          <h3>读书分享·深夜讲座</h3>
+          <p>知识类直播对音质更敏感，电脑版可单独调节人声增益，把背景音乐压低到不干扰讲解的位置，长时间收听也不易疲劳。</p>
+          <div class="tag-row"><span class="tag">知识</span><span class="tag">音质</span></div>
+        </article>
+        <article class="card" data-keywords="户外 旅行 风景 探店 实景">
+          <h3>户外实景·远程云旅行</h3>
+          <p>户外直播网络波动更大，电脑版会依据实时带宽在清晰度之间切换。建议开启自动档位，把注意力留在画面本身而不是缓冲条上。</p>
+          <div class="tag-row"><span class="tag">户外</span><span class="tag">网络自适应</span></div>
+        </article>
+      </div>
+      <p class="filter-empty" id="roomEmpty" hidden>没有找到匹配的直播内容，试试更简短的关键词，例如“音乐”或“教程”。</p>
+    </div>
+  </section>
+
+  <!-- START GUIDE -->
+  <section class="section" id="start" aria-labelledby="startTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">开播指南</span>
+        <h2 id="startTitle">四步在电脑上完成第一次开播</h2>
+        <p>第一次使用闪秀直播电脑版开播，不必一次备齐所有设备。先跑通流程，再逐步提高画质与声音表现，是更稳妥的节奏。</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <h3>安装与登录</h3>
+          <p>在官方渠道获取闪秀直播电脑版安装包，安装完成后使用账号登录。首次登录会引导授权摄像头与麦克风权限。</p>
+        </article>
+        <article class="step">
+          <h3>检查设备状态</h3>
+          <p>在开播面板中确认镜头画面、麦克风音量条与网络状态正常。看到音量条随说话跳动的实时反馈，说明音频通路可用。</p>
+        </article>
+        <article class="step">
+          <h3>设置画面与标题</h3>
+          <p>选择横屏或竖屏布局，填写直播间标题与分类，设置封面。标题写清内容方向，比堆砌符号更容易被系统正确理解。</p>
+        </article>
+        <article class="step">
+          <h3>正式开播与复盘</h3>
+          <p>点击开播后留意推流状态提示，稳定运行后可正常互动。结束后在开播记录里查看场观数据与异常时段，为下一场做准备。</p>
+        </article>
+      </div>
+
+      <div style="margin-top:2rem" class="grid grid-3">
+        <div class="card">
+          <div class="card-icon orange">画</div>
+          <h3>画面构图建议</h3>
+          <p>人物在画面中保留适当留白，避免头部紧贴边缘。电脑端预览窗口与实际推流画面一致，开播前用预览确认一次即可。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon mint">声</div>
+          <h3>声音处理建议</h3>
+          <p>人声与背景音乐分轨调节，背景音乐音量为人声的三成左右。使用独立麦克风时，关闭系统自带声音增强，避免忽大忽小。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">网</div>
+          <h3>网络与设备建议</h3>
+          <p>优先使用有线网络，上传带宽建议预留充足余量。直播期间关闭占用带宽的后台下载，长时间开播注意散热与电源稳定。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section class="section" id="specs" aria-labelledby="specsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">配置清单</span>
+        <h2 id="specsTitle">闪秀直播电脑版的运行环境参考</h2>
+        <p>电脑端观看相对轻量，开播推流则对处理器与上传带宽有更高要求。下表按用途区分了参考配置，帮助您按需选择设备。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption style="position:absolute;left:-9999px;">闪秀直播电脑版观看与开播的配置参考</caption>
+          <thead>
+            <tr><th>项目</th><th>观看直播建议</th><th>开播推流建议</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>操作系统</td><td>Windows 10 及以上 / macOS 11 及以上</td><td>Windows 10 及以上 / macOS 11 及以上</td><td>使用最新系统补丁可减少兼容性问题</td></tr>
+            <tr><td>处理器</td><td>四核及以上</td><td>六核及以上</td><td>多机位采集与编码更依赖多核心</td></tr>
+            <tr><td>内存</td><td>8GB</td><td>16GB</td><td>同时打开浏览器与素材库时建议增加内存</td></tr>
+            <tr><td>显卡</td><td>支持硬件解码</td><td>支持硬件编码</td><td>硬解硬编可明显降低处理器占用</td></tr>
+            <tr><td>网络上传</td><td>10Mbps</td><td>20Mbps 以上</td><td>上传余量充足时画质更稳定</td></tr>
+            <tr><td>显示分辨率</td><td>1920×1080</td><td>1920×1080 及以上</td><td>高分辨率便于多窗口并排查看</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:1.6rem">
+        <article class="card">
+          <h3>观看模式的轻量选择</h3>
+          <p>如果只是看直播，轻薄本也能胜任。关闭多余的浏览器标签，把闪秀直播电脑版设为独立窗口，长时间观看更省电。</p>
+        </article>
+        <article class="card">
+          <h3>开播模式的稳定选择</h3>
+          <p>开播时建议外接显示器，把预览画面与互动面板分开摆放，减少误操作。桌面整洁也有助于提升观众的第一印象。</p>
+        </article>
+        <article class="card">
+          <h3>外设搭配的实用建议</h3>
+          <p>耳机负责监听取音，避免音响外放造成的回声；快捷键鼠标可把截图、静音、切换场景绑定到侧键，操作更连贯。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section class="section" aria-labelledby="voicesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">用户声音</span>
+        <h2 id="voicesTitle">他们这样使用闪秀直播电脑版</h2>
+        <p>不同使用者的共同点是：把桌面当作一个长期使用的工作台，而不是临时打开的工具。以下为电脑端用户的体验反馈。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card quote-card">
+          <blockquote>“以前用浏览器看直播，切来切去标签页很乱。换成闪秀直播电脑版之后，直播、聊天和收藏都在一个窗口里，晚上看两小时也不觉得累。”</blockquote>
+          <div class="who"><span class="avatar" aria-hidden="true">林</span><span>林先生 · 内容爱好者</span></div>
+          <div class="inline-actions">
+            <button class="like-btn" type="button" data-like="12" aria-pressed="false">👍 有用 <span class="num">12</span></button>
+            <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card quote-card">
+          <blockquote>“开播最怕设备没检查好。电脑版把摄像头、麦克风和推流状态放在一个面板上，我每次开播前扫一眼就能确认，出错的情况少了很多。”</blockquote>
+          <div class="who"><span class="avatar alt" aria-hidden="true">周</span><span>周女士 · 手作主播</span></div>
+          <div class="inline-actions">
+            <button class="like-btn" type="button" data-like="27" aria-pressed="false">👍 有用 <span class="num">27</span></button>
+            <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card quote-card">
+          <blockquote>“多视角预览对讲赛事内容帮助很大，关键节点能快速切到选手画面。素材库把片头和贴片都存好了，开播准备时间比过去缩短一半。”</blockquote>
+          <div class="who"><span class="avatar alt2" aria-hidden="true">陈</span><span>陈先生 · 赛事解说</span></div>
+          <div class="inline-actions">
+            <button class="like-btn" type="button" data-like="18" aria-pressed="false">👍 有用 <span class="num">18</span></button>
+            <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于闪秀直播电脑版的疑问解答</h2>
+        <p>以下问题来自用户反馈较多的场景，点击标题即可展开答案。若没有找到所需内容，可通过页面上方的复制链接按钮分享给需要的朋友。</p>
+      </div>
+
+      <details class="faq-item" open>
+        <summary class="faq-q">闪秀直播电脑版和手机端有什么区别？<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">电脑端侧重大屏观看与开播推流：直播画面更大，弹幕与聊天分区展示，开播时支持多机位预览和素材库调用。手机端更适合随时随地的临时观看与轻量互动，两端的关注与观看记录可同步。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">电脑端观看直播会占用很多资源吗？<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">观看模式下负载较轻，支持硬件解码的显卡可以进一步降低处理器占用。若同时开启多个窗口与后台下载，可适当降低清晰度档位，优先保证画面连贯。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">开播时画面卡顿应该先检查什么？<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">依次确认上传带宽是否稳定、推流码率是否设置过高、后台是否有大文件占用带宽。使用有线网络能显著减少抖动，网络恢复后推流会自动重连，无需重新开播。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">弹幕太多看不清重点怎么办？<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">可以开启关键词屏蔽，或在弹幕面板中只显示粉丝与场控发言。公告与规则可固定在面板顶部，让新进场的观众快速了解直播间氛围。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">电脑版支持哪些内容分类？<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">涵盖音乐现场、赛事对局、手作工坊、厨房实拍、读书分享与户外实景等常见方向，并会随平台内容更新持续扩展。选择分类时按内容核心方向填写，有助于观众准确找到你的直播。</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">把下一场直播，交给闪秀直播电脑版</h2>
+          <p>无论是坐在电脑前安静看一场直播，还是打开镜头开始自己的内容，电脑端都能提供稳定、顺手、清晰的桌面体验。</p>
+        </div>
+        <div class="inline-actions">
+          <button class="btn btn-primary" type="button" id="copyLinkBtn">复制页面链接</button>
+          <button class="btn btn-ghost" type="button" id="shareBtn">分享给朋友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark" aria-hidden="true">闪</span>闪秀直播电脑版</div>
+        <p style="font-size:.9rem;margin:0">专注桌面端的直播观看与开播体验，让大屏、键鼠与稳定的推流链路共同服务内容本身。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#overview">电脑版概览</a></li>
+          <li><a href="#experience">观看体验</a></li>
+          <li><a href="#rooms">热门直播间</a></li>
+          <li><a href="#start">开播指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用帮助</h4>
+        <ul>
+          <li><a href="#specs">配置清单</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#start">开播流程</a></li>
+          <li><a href="#rooms">内容分类</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>快捷操作</h4>
+        <ul>
+          <li><button class="copy-btn" type="button" id="footerCopy" style="background:transparent;border-color:rgba(255,255,255,.25);color:#9fb0c9">复制本页链接</button></li>
+          <li><button class="copy-btn" type="button" id="footerShare" style="background:transparent;border-color:rgba(255,255,255,.25);color:#9fb0c9">分享提示</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>闪秀直播电脑版 · 电脑端观看直播与开播推流工具</span>
+      <span>页面内容更新于 2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">订阅开播提醒</h3>
+    <p>留下常用邮箱，我们会在闪秀直播电脑版有重要更新或推荐直播时段变化时通知你。你也可以直接收藏本页，随时回看配置清单与问题解答。</p>
+    <form id="subForm" novalidate>
+      <div class="form-row">
+        <label for="subEmail">邮箱</label>
+        <input id="subEmail" type="email" placeholder="name@example.com" required>
+      </div>
+      <div class="form-row">
+        <label for="subTopic">关注方向</label>
+        <select id="subTopic">
+          <option value="watch">关注电脑端观看体验</option>
+          <option value="stream">关注开播推流与设备</option>
+          <option value="all">两个方向都关注</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" type="submit">提交</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  // Toast 提示
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 场景标签筛选
+  var chips = document.querySelectorAll('.chip');
+  var scenarioCards = document.querySelectorAll('#scenarioGrid [data-cat]');
+  var filterEmpty = document.getElementById('filterEmpty');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      scenarioCards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.hidden = !match;
+        card.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      filterEmpty.hidden = shown > 0;
+    });
+  });
+
+  // 直播间关键词筛选
+  var roomSearch = document.getElementById('roomSearch');
+  var roomSearchBtn = document.getElementById('roomSearchBtn');
+  var roomCards = document.querySelectorAll('#roomGrid article');
+  var roomEmpty = document.getElementById('roomEmpty');
+  function filterRooms(){
+    var q = roomSearch.value.trim().toLowerCase();
+    var shown = 0;
+    roomCards.forEach(function(card){
+      var kw = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent;
+      var match = q === '' || kw.toLowerCase().indexOf(q) !== -1;
+      card.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    roomEmpty.hidden = shown > 0;
+  }
+  roomSearchBtn.addEventListener('click', function(){
+    filterRooms();
+    if(roomSearch.value.trim() !== ''){ showToast('已按「' + roomSearch.value.trim() + '」筛选内容'); }
+    else{ showToast('已显示全部直播内容'); }
+  });
+  roomSearch.addEventListener('input', filterRooms);
+  roomSearch.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); filterRooms(); }
+  });
+
+  // 点赞数字变化
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var base = parseInt(btn.getAttribute('data-like'), 10) || 0;
+      var active = btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.querySelector('.num').textContent = active ? (base + 1) : base;
+      if(active){ showToast('已标记为有用，感谢反馈'); }
+    });
+  });
+
+  // 收藏状态切换
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var active = btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.textContent = active ? '★ 已收藏' : '☆ 收藏';
+      showToast(active ? '已加入收藏，可在收藏列表查看' : '已取消收藏');
+    });
+  });
+
+  // 复制链接
+  function copyLink(triggerBtn){
+    var url = window.location.href;
+    function done(){
+      if(triggerBtn){ triggerBtn.classList.add('active'); setTimeout(function(){ triggerBtn.classList.remove('active'); }, 1600); }
+      showToast('页面链接已复制到剪贴板');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(url); done(); });
+    } else {
+      fallbackCopy(url); done();
+    }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(err){}
+    document.body.removeChild(ta);
+  }
+  var copyBtn = document.getElementById('copyLinkBtn');
+  var footerCopy = document.getElementById('footerCopy');
+  if(copyBtn) copyBtn.addEventListener('click', function(){ copyLink(copyBtn); });
+  if(footerCopy) footerCopy.addEventListener('click', function(){ copyLink(footerCopy); });
+
+  // 分享提示
+  function shareHint(){
+    showToast('分享提示：复制本页链接，发送给想一起看直播的朋友');
+  }
+  var shareBtn = document.getElementById('shareBtn');
+  var footerShare = document.getElementById('footerShare');
+  if(shareBtn) shareBtn.addEventListener('click', shareHint);
+  if(footerShare) footerShare.addEventListener('click', shareHint);
+
+  // 弹窗：订阅开播提醒
+  var modalMask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  var subForm = document.getElementById('subForm');
+  function openModal(){ modalMask.classList.add('open'); }
+  function closeModal(){ modalMask.classList.remove('open'); }
+  if(modalClose) modalClose.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModal();
+  });
+  if(subForm){
+    subForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = document.getElementById('subEmail').value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        showToast('请填写有效的邮箱地址');
+        return;
+      }
+      closeModal();
+      subForm.reset();
+      showToast('订阅成功，后续更新会通知你');
+    });
+  }
+
+  // 回到顶部
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ backTop.classList.add('show'); }
+    else{ backTop.classList.remove('show'); }
+  });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // FAQ 打开时收起其他项
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    item.addEventListener('toggle', function(){
+      if(item.open){
+        faqItems.forEach(function(other){
+          if(other !== item) other.open = false;
+        });
+      }
+    });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "闪秀直播电脑版",
+  "operatingSystem": "Windows 10+, macOS 11+",
+  "applicationCategory": "MultimediaApplication",
+  "description": "闪秀直播电脑版是一款面向桌面端的直播软件，支持大屏观看直播、弹幕互动、多机位开播推流与素材管理。",
+  "url": "https://www.example.com/shanshow-desktop",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "1260"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "闪秀直播电脑版",
+  "url": "https://www.example.com/shanshow-desktop",
+  "inLanguage": "zh-CN",
+  "description": "闪秀直播电脑版官方网站，介绍电脑端观看直播、开播推流、弹幕互动与配置参考。",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example.com/shanshow-desktop?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+</body>
+</html>
